@@ -44,22 +44,47 @@ if "flash" not in st.session_state:
 if "created_acc" not in st.session_state:
     st.session_state.created_acc = None
 
-# Login and Registration Screen
+# Login and Registration Split Screen
 if st.session_state.logged_in_acc is None:
-    _, center_col, _ = st.columns([1.2, 2, 1.2])
+    st.write("")
+    left_hero, right_auth = st.columns([1.25, 1], gap="large")
 
-    with center_col:
-        st.header("Bank Management System")
-        st.caption("Customer Internet Banking Portal")
+    with left_hero:
+        st.title("Bank Management System")
+        st.subheader("Simple, Fast & Secure Digital Banking")
+        st.write(
+            "Manage your savings account online—open an instant account, "
+            "deposit or withdraw funds, and update your profile anytime."
+        )
+        st.divider()
 
+        f1, f2 = st.columns(2)
+        with f1:
+            with st.container(border=True):
+                st.write("**Instant Account Setup**")
+                st.caption("Generate a unique 7-character account ID in seconds.")
+            with st.container(border=True):
+                st.write("**Zero Hidden Charges**")
+                st.caption("Free deposits up to ₹ 10,000 per transaction.")
+        with f2:
+            with st.container(border=True):
+                st.write("**4-Digit PIN Security**")
+                st.caption("Protected customer access with PIN authentication.")
+            with st.container(border=True):
+                st.write("**24/7 Account Access**")
+                st.caption("Check live balance and update contact details anytime.")
+
+    with right_auth:
         with st.container(border=True):
-            login_tab, register_tab = st.tabs(["Login", "Create Account"])
+            login_tab, register_tab = st.tabs(["Customer Login", "Open New Account"])
 
             with login_tab:
+                st.write("")
                 with st.form("login_form", border=False):
                     acc_no = st.text_input("Account Number", placeholder="e.g. *97gb@2").strip()
                     pin = st.text_input("4-Digit PIN", type="password", placeholder="****").strip()
-                    submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+                    st.write("")
+                    submitted = st.form_submit_button("Login to Account", type="primary", use_container_width=True)
 
                     if submitted:
                         if not acc_no or not pin or not pin.isdigit():
@@ -75,16 +100,18 @@ if st.session_state.logged_in_acc is None:
                                 st.error("Invalid account number or PIN.")
 
             with register_tab:
+                st.write("")
                 with st.form("create_form", border=False):
                     col1, col2 = st.columns(2)
                     with col1:
                         name = st.text_input("Full Name").strip()
-                        contact = st.text_input("Contact Number (10 digits)").strip()
+                        contact = st.text_input("Contact (10 digits)").strip()
                         pin = st.text_input("Set 4-Digit PIN", type="password").strip()
                     with col2:
                         age = st.text_input("Age (18+)").strip()
                         email = st.text_input("Email ID").strip()
 
+                    st.write("")
                     submitted = st.form_submit_button("Create Account", type="primary", use_container_width=True)
 
                     if submitted:
@@ -136,7 +163,6 @@ else:
             st.session_state.flash = None
             st.rerun()
 
-    # Summary Cards
     c1, c2, c3 = st.columns(3)
     with c1:
         with st.container(border=True):
