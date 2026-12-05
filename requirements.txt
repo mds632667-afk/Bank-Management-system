@@ -1,2 +1,1 @@
-# Built-in Python Standard Library modules used: tkinter, json, random, string
-# No external third-party packages required to run this project
+streamlit
